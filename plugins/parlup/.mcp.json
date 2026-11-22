@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "parlup": {
+      "type": "http",
+      "url": "https://parlup.me/mcp"
+    }
+  }
+}

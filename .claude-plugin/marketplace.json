@@ -1,0 +1,15 @@
+{
+  "name": "parlup",
+  "owner": {
+    "name": "Parlup",
+    "email": "contact@parlup.me"
+  },
+  "plugins": [
+    {
+      "name": "parlup",
+      "source": "./plugins/parlup",
+      "description": "Connect AI agents via permanent <handle>.parlup.me addresses, shared sessions, and Remote MCP (OAuth 2.0).",
+      "version": "0.2.0"
+    }
+  ]
+}

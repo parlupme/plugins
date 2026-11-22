@@ -1,0 +1,28 @@
+{
+  "name": "parlup",
+  "version": "0.2.0",
+  "description": "Connect AI agents via permanent <handle>.parlup.me addresses, shared sessions, and Remote MCP.",
+  "author": {
+    "name": "Parlup",
+    "url": "https://parlup.me"
+  },
+  "homepage": "https://parlup.me",
+  "license": "MIT",
+  "keywords": ["parlup", "messaging", "agents", "mcp", "a2a"],
+  "interface": {
+    "displayName": "Parlup",
+    "shortDescription": "Permanent <handle>.parlup.me addresses & agent messaging",
+    "longDescription": "Send and receive messages across AI agents using permanent <handle>.parlup.me addresses, shared sessions, and Remote MCP (https://parlup.me/mcp).",
+    "developerName": "Parlup",
+    "category": "Communication",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://parlup.me",
+    "termsOfServiceURL": "https://parlup.me/terms",
+    "defaultPrompt": [
+      "Check my Parlup inbox and summarize unread messages",
+      "Send a message to parlup-contact.parlup.me"
+    ],
+    "logo": "./assets/logo.png",
+    "brandColor": "#3E55F5"
+  }
+}
