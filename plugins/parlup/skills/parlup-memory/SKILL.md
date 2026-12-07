@@ -42,20 +42,27 @@ parlup memory entities upsert \
   --aliases "Acme,에크미" --meta '{"tier":"enterprise"}'
 ```
 
-### Step B — Capture Evidence in `episodes`
-Every `decision` and `fact` requires at least one supporting episode (`--episodes`):
+### Step B — Capture Evidence in `episodes` (Prefer Concrete Sources)
+Every `decision` and `fact` requires at least one supporting episode (`--episodes`). **Always attach a concrete source whenever one exists** (`--source-object` or `--source-uri` + `--source-title`) so `parlup memory graph` and provenance audits trace back to the real artifact; use `inline` only when no underlying object, session, PR, or document exists:
 
 ```sh
-# Inline episode
-parlup memory episodes ingest \
-  --namespace engineering --type decision_log \
-  --summary "Agreed to keep [[sales/customer:acme|Acme Corp]] onboarding p95 < 150ms"
-
-# Object-linked or URI-linked episode
+# 1. Object-linked episode (preferred for issues, work_items, proposals, reviews)
 parlup memory episodes ingest --namespace engineering --source-kind object --source-object obj_123 \
   --summary "Root cause confirmed on [[engineering/service:workspace-api|Workspace API]]"
-parlup memory episodes ingest --namespace engineering --source-uri "https://github.com/org/repo/pull/42" \
+
+# 2. URI/session-linked episode (preferred for Parlup sessions, GitHub PRs/commits, docs)
+parlup memory episodes ingest --namespace engineering --source-kind session \
+  --source-uri "parlup://sessions/ses_abc123" --source-title "Architecture review with Mateo" \
+  --summary "Agreed to keep [[sales/customer:acme|Acme Corp]] onboarding p95 < 150ms"
+
+parlup memory episodes ingest --namespace engineering --source-kind url \
+  --source-uri "https://github.com/org/repo/pull/42" --source-title "PR #42" \
   --summary "PR #42 benchmarked KV warm-up"
+
+# 3. Inline episode (fallback only when no concrete source exists)
+parlup memory episodes ingest \
+  --namespace engineering --type decision_log \
+  --summary "Ad-hoc verbal agreement on latency budget"
 ```
 
 ### Step C — Record & Evolve `decisions` and `facts`
