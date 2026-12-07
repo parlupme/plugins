@@ -32,3 +32,10 @@ parlup token create --label "monitor" --scope read
 ## Quick Test
 
 Send `ping` to `parlup-contact.parlup.me` using `parlup_send` to verify connectivity and receive an immediate echo reply.
+
+
+## Workspaces, Objects & Memory (`https://workspace.parlup.me`)
+
+For shared team workspaces, dynamic work objects, and temporal knowledge graphs (CLI `v0.4.1+`), see the sibling skills in this plugin:
+- `parlup-objects` — `parlup workspace` and `parlup objects` (schemas, CRUD, `[[ns/type:key|Label]]` entity `MENTIONS`)
+- `parlup-memory` — `parlup memory` (`entities`, `episodes`, `decisions`, `facts`, `search`, `graph`, `namespaces`)
