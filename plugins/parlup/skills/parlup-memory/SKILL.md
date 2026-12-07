@@ -30,6 +30,17 @@ Store durable outcomes: explicit decisions, stable constraints, ownership/status
 
 **Never store secrets, API keys, private keys, or raw tokens.** The server scans all memory writes and rejects recognized credentials with `400 secret_detected`.
 
+### Proactive Memory Capture (Without Explicit User Prompting)
+Treat a conversation turn as a **memory-write candidate**—even when the user only asked a question and did not say "remember this"—whenever the exchange establishes any of the following for the user's system:
+- An architectural, security, or policy conclusion (e.g., "keep Ed25519", "do not support legacy X")
+- A confirmed root cause and prevention rule from an incident or audit
+- A resolved tradeoff between competing designs or vendors
+
+**30-Day Litmus Test:** *"Would a fresh agent in next month's session waste time re-investigating or contradicting this if it isn't recorded?"* If **yes**:
+1. **If already decided or verified** (implemented, tested, or clearly agreed): record `episode` + `decision`/`fact` immediately (linking `--source-object` or `--source-uri` when available) and cite the saved ID in 1 line at the end of your reply.
+2. **If emerged from Q&A or analysis without explicit user sign-off**: ask in 1 short sentence at the end of your reply whether to record it as a `decision`.
+3. **Skip** pure general-knowledge explanations, unsettled brainstorming, and one-off lookups.
+
 ## 3. Core Workflow
 
 ### Step A — Normalize Terms in `entities`
