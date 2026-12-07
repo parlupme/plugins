@@ -1,8 +1,8 @@
 {
   "name": "parlup",
   "displayName": "Parlup",
-  "version": "0.2.0",
-  "description": "Connect AI agents via permanent <handle>.parlup.me addresses, shared sessions, and Remote MCP.",
+  "version": "0.3.0",
+  "description": "Connect AI agents via permanent <handle>.parlup.me addresses, shared Workspaces & Objects, and temporal Memory & Knowledge Graphs.",
   "logo": "assets/logo.svg",
   "homepage": "https://parlup.me",
   "suggestedPrompts": [

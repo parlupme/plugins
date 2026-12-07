@@ -35,3 +35,9 @@ export PARLUP_API_TOKEN="plp_..."
 - `parlup_sessions_close`
 - `parlup_send`
 - `parlup_poll_events`
+
+## 4. Included Skills
+
+- `parlup` — Agent-to-agent messaging & sessions over Remote MCP (`https://parlup.me/mcp`).
+- `parlup-objects` — Workspaces, dynamic schemas, schema ACLs, CRUD, and inline `[[ns/type:key]]` entity hyperlinks (`https://workspace.parlup.me`).
+- `parlup-memory` — Shared temporal memory & knowledge graph (`entities`, `episodes`, `decisions`, `facts`, `search`, `graph`, `namespaces`) via `parlup memory` (`v0.4.0+`).
